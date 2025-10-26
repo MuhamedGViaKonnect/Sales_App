@@ -26,7 +26,6 @@ const CategoryScreen = () => {
   const [name, setName] = useState('');
   const [editingId, setEditingId] = useState<number | null>(null);
 
-  // فتح قاعدة البيانات
   useEffect(() => {
     const initDB = async () => {
       const dbConnection = await SQLite.openDatabase({
@@ -45,7 +44,6 @@ const CategoryScreen = () => {
     initDB();
   }, []);
 
-  // تحميل الفئات
   const loadCategories = async (database: SQLite.SQLiteDatabase) => {
     const results = await database.executeSql(
       'SELECT * FROM categories ORDER BY id DESC',
@@ -56,7 +54,6 @@ const CategoryScreen = () => {
     setCategories(temp);
   };
 
-  // إضافة فئة
   const addCategory = async () => {
     if (!name.trim()) return Alert.alert('Enter a category name');
     if (!db) return;
@@ -68,7 +65,6 @@ const CategoryScreen = () => {
     loadCategories(db);
   };
 
-  // تعديل فئة
   const updateCategory = async () => {
     if (!db || !editingId) return;
     await db.executeSql('UPDATE categories SET name = ? WHERE id = ?;', [
@@ -80,7 +76,6 @@ const CategoryScreen = () => {
     loadCategories(db);
   };
 
-  // حذف فئة
   const deleteCategory = async (id: number) => {
     if (!db) return;
     Alert.alert(

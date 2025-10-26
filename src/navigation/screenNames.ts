@@ -8,7 +8,6 @@ const ScreenNames = {
   Splash: 'SplashScreen',
   BottomTabs: 'BottomTabs',
   Profile: 'Profile',
-
   DsahBoard: 'DsahBoard',
   Category: 'Category',
   Customer: 'Customer',

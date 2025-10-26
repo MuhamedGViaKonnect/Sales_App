@@ -31,7 +31,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 16,
     color: Colors.black,
-    // marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.gray + '33',
   },

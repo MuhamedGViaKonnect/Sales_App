@@ -26,7 +26,6 @@ const CustomerScreen = () => {
   const [email, setEmail] = useState('');
   const [editingId, setEditingId] = useState<number | null>(null);
 
-  // 🔹 فتح قاعدة البيانات وتحميل العملاء
   useEffect(() => {
     const initDB = async () => {
       const dbConnection = await SQLite.openDatabase({
@@ -58,7 +57,6 @@ const CustomerScreen = () => {
     setCustomers(temp);
   };
 
-  // إضافة عميل جديد
   const addCustomer = async () => {
     if (!name.trim() || !phone.trim())
       return Alert.alert('Please fill all required fields');
@@ -72,7 +70,6 @@ const CustomerScreen = () => {
     loadCustomers(db);
   };
 
-  // تعديل عميل موجود
   const updateCustomer = async () => {
     if (!db || !editingId) return;
     await db.executeSql(
@@ -83,7 +80,6 @@ const CustomerScreen = () => {
     loadCustomers(db);
   };
 
-  // حذف عميل
   const deleteCustomer = async (id: number) => {
     if (!db) return;
     Alert.alert(
@@ -110,7 +106,6 @@ const CustomerScreen = () => {
     setEditingId(null);
   };
 
-  // واجهة المستخدم
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -118,7 +113,6 @@ const CustomerScreen = () => {
     >
       <Text style={styles.title}>Manage Customers</Text>
 
-      {/* Form لإضافة / تعديل العملاء */}
       <View style={styles.inputCard}>
         <TextInput
           style={styles.input}
@@ -162,7 +156,6 @@ const CustomerScreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* قائمة العملاء */}
       <FlatList
         data={customers}
         keyExtractor={item => item.id.toString()}

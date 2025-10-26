@@ -4,7 +4,7 @@ import Colors from '@common/colors';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.white, // خلفية الصفحة بيضاء
+    backgroundColor: Colors.white,
     padding: 16,
     marginTop: Platform.OS === 'ios' ? 80 : 20,
   },
@@ -38,11 +38,11 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 16,
-    color: Colors.black, // عنوان واضح
+    color: Colors.black, 
   },
 
   inputCard: {
-    backgroundColor: Colors.lightGray, // خلفية فاتحة للكروت
+    backgroundColor: Colors.lightGray, 
     padding: 16,
     borderRadius: 12,
     marginBottom: 20,
@@ -51,11 +51,11 @@ const styles = StyleSheet.create({
   input: {
     height: 45,
     borderWidth: 1,
-    borderColor: Colors.gray_999, // حدود واضحة
+    borderColor: Colors.gray_999,
     borderRadius: 8,
     paddingHorizontal: 12,
     marginBottom: 12,
-    color: Colors.black, // النصوص واضحة
+    color: Colors.black, 
     fontSize: 16,
   },
 
@@ -74,20 +74,20 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 20,
-    backgroundColor: Colors.gray_999, // لون رمادي للخيار غير المحدد
+    backgroundColor: Colors.gray_999,
     marginRight: 8,
   },
 
   categoryChipSelected: {
-    backgroundColor: Colors.primary, // أزرق للخيار المحدد
+    backgroundColor: Colors.primary, 
   },
 
   categoryChipText: {
-    color: Colors.white, // نص أبيض للخيار غير المحدد
+    color: Colors.white, 
   },
 
   categoryChipTextSelected: {
-    color: Colors.white, // نص أبيض للخيار المحدد
+    color: Colors.white,
     fontWeight: '600',
   },
 
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 10,
     marginTop: 10,
-    backgroundColor: Colors.primary, // زر أزرق واضح
+    backgroundColor: Colors.primary, 
   },
 
   addButtonText: {
@@ -111,12 +111,12 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white, // خلفية بيضاء للكروت
+    backgroundColor: Colors.white, 
     padding: 12,
     borderRadius: 10,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: Colors.gray_999, // فاصل بين الكروت
+    borderColor: Colors.gray_999, 
   },
 
   itemName: {
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
 
   itemSub: {
     fontSize: 14,
-    color: Colors.gray, // نصوص فرعية رمادي غامق
+    color: Colors.gray,
     marginTop: 4,
   },
 

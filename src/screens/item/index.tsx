@@ -47,7 +47,7 @@ const ItemScreen = () => {
       }
     }, [db]),
   );
-  // 🔹 فتح القاعدة وتحميل البيانات
+
   useEffect(() => {
     const initDB = async () => {
       const dbConn = await SQLite.openDatabase({
@@ -71,7 +71,6 @@ const ItemScreen = () => {
     initDB();
   }, []);
 
-  // تحميل الفئات
   const loadCategories = async (database: SQLite.SQLiteDatabase) => {
     const results = await database.executeSql(
       'SELECT * FROM categories ORDER BY name ASC',
@@ -83,7 +82,6 @@ const ItemScreen = () => {
     setSelectedCategory(null);
   };
 
-  // تحميل الأصناف
   const loadItems = async (database: SQLite.SQLiteDatabase) => {
     const results = await database.executeSql(`
     SELECT items.*, categories.name AS category_name 
@@ -102,10 +100,9 @@ const ItemScreen = () => {
     }
 
     setItems(temp);
-    setTotalStock(total); // ✅ تحديث الكمية الكلية
+    setTotalStock(total);
   };
 
-  // إضافة صنف
   const addItem = async () => {
     if (!name.trim() || !price || !quantity || !selectedCategory)
       return Alert.alert('Please fill all fields');
@@ -120,7 +117,6 @@ const ItemScreen = () => {
     loadItems(db);
   };
 
-  // تعديل صنف
   const updateItem = async () => {
     if (!db || !editingId) return;
     await db.executeSql(
@@ -137,7 +133,6 @@ const ItemScreen = () => {
     loadItems(db);
   };
 
-  // حذف صنف
   const deleteItem = async (id: number) => {
     if (!db) return;
     Alert.alert('Delete Item', 'Are you sure you want to delete this item?', [
@@ -161,7 +156,6 @@ const ItemScreen = () => {
     setEditingId(null);
   };
 
-  // واجهة المستخدم
   return (
     <KeyboardAvoidingView
       style={styles.container}
@@ -183,7 +177,6 @@ const ItemScreen = () => {
         </View>
       </View>
 
-      {/* الإدخال */}
       <View style={styles.inputCard}>
         <TextInput
           style={styles.input}
@@ -209,7 +202,6 @@ const ItemScreen = () => {
           onChangeText={setQuantity}
         />
 
-        {/* Dropdown بسيط للفئة */}
         <View style={styles.dropdown}>
           <FlatList
             horizontal
@@ -272,7 +264,6 @@ const ItemScreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* قائمة الأصناف */}
       <FlatList
         data={items}
         keyExtractor={item => item.id.toString()}

@@ -23,7 +23,6 @@ const DashboardScreen = () => {
 
   const navigation = useNavigation<any>();
 
-  // 🔹 Initialize DB only once
   useEffect(() => {
     const initDB = async () => {
       const dbConn = await SQLite.openDatabase({
@@ -35,17 +34,14 @@ const DashboardScreen = () => {
     initDB();
   }, []);
 
-  // 🔹 Fetch totals each time the screen is focused
   useFocusEffect(
     React.useCallback(() => {
       if (db) fetchDashboardData(db);
     }, [db]),
   );
 
-  // 🔹 Fetch totals from DB
   const fetchDashboardData = async (database: SQLite.SQLiteDatabase) => {
     try {
-      // Ensure tables exist (optional safety)
       await database.executeSql(`
         CREATE TABLE IF NOT EXISTS items (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,8 +68,7 @@ const DashboardScreen = () => {
           phone TEXT
         );
       `);
-
-      // Fetch totals
+      
       const [itemsRes] = await database.executeSql(
         'SELECT COUNT(*) as count FROM items;',
       );
