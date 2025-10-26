@@ -1,97 +1,180 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+React Native Inventory & Sales App
+A mobile application built with React Native and SQLite for managing inventory, customers, and sales transactions.
 
-# Getting Started
+📱 Features
+🔐 Authentication
+Login screen with email/password validation
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Local authentication (no backend required)
 
-## Step 1: Start Metro
+📊 Dashboard
+Summary statistics:
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Total number of items
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Total number of invoices
 
-```sh
-# Using npm
-npm start
+Total number of customers
 
-# OR using Yarn
-yarn start
-```
+Navigation menu to access all features
 
-## Step 2: Build and run your app
+📦 Inventory Management
+Add Items: Name, category, price, quantity
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Item List: View all items with details
 
-### Android
+Categories: Add, edit, delete item categories
 
-```sh
-# Using npm
-npm run android
+Inventory: Stock quantity tracking
 
-# OR using Yarn
-yarn android
-```
+👥 Customer Management
+Add, edit, and delete customers
 
-### iOS
+Customer details: Name, Phone, Email (optional)
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+SQLite storage with invoice linking
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+💰 Sales & Invoicing
+Sale Invoice List: View all saved invoices
 
-```sh
-bundle install
-```
+Create Sale Invoice:
 
-Then, and every time you update your native dependencies, run:
+Customer selection dropdown
 
-```sh
-bundle exec pod install
-```
+Date picker for invoice date
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Auto-generated invoice numbers
 
-```sh
-# Using npm
-npm run ios
+Category-based item selection
 
-# OR using Yarn
-yarn ios
-```
+Quantity and price input
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Automatic calculations:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Extended amount (qty × price)
 
-## Step 3: Modify your app
+Total amount
 
-Now that you have successfully run the app, let's make changes!
+VAT calculation
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Due amount
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+🛠 Technical Stack
+React Native with TypeScript
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+SQLite for local data storage
 
-## Congratulations! :tada:
+React Navigation (Bottom Tabs + Stack)
 
-You've successfully run and modified your React Native App. :partying_face:
+CRUD Operations for all entities
 
-### Now what?
+🚀 Installation & Setup
+Prerequisites
+Node.js (v14 or higher)
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+npm or yarn
 
-# Troubleshooting
+React Native CLI
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Android Studio (for Android) / Xcode (for iOS)
 
-# Learn More
+Installation Steps
+Clone the repository
 
-To learn more about React Native, take a look at the following resources:
+bash
+git clone <repository-url>
+cd react-native-inventory-sales
+Install dependencies
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+bash
+npm install
+
+# or
+
+yarn install
+Install iOS dependencies (macOS only)
+
+bash
+cd ios && pod install && cd ..
+Start the application
+
+bash
+
+# For Android
+
+npx react-native run-android
+
+# For iOS
+
+npx react-native run-ios
+📁 Project Structure
+text
+src/
+├── components/ # Reusable UI components
+├── screens/ # Application screens
+│ ├── Auth/ # Login screen
+│ ├── Dashboard/ # Home dashboard
+│ ├── Inventory/ # Item management
+│ ├── Customers/ # Customer management
+│ └── Transactions/ # Invoicing system
+├── database/ # SQLite database setup & operations
+├── navigation/ # React Navigation configuration
+├── types/ # TypeScript type definitions
+└── utils/ # Helper functions & calculations
+🗃 Database Schema
+Tables
+users - User authentication
+
+items - Product inventory
+
+categories - Item categories
+
+customers - Customer information
+
+invoices - Sales invoices
+
+invoice_items - Invoice line items
+
+💳 Invoice Calculations
+The application automatically calculates:
+
+Extended Amount: quantity × unitPrice
+
+Subtotal: Sum of all extended amounts
+
+VAT: subtotal × 0.15 (15% VAT rate)
+
+Total Due: subtotal + VAT
+
+🎨 UI/UX Design
+Clean, professional business-style interface
+
+Intuitive navigation with bottom tabs
+
+Form validation and user feedback
+
+Responsive design for various screen sizes
+
+🔧 Development
+Adding New Features
+Create screen components in src/screens/
+
+Define TypeScript interfaces in src/types/
+
+Add database operations in src/database/
+
+Update navigation in src/navigation/
+
+Database Operations
+All database operations are handled through the SQLite service with proper error handling and TypeScript support.
+
+📱 Screens
+Login Screen - Email/password authentication
+
+Dashboard - Summary and navigation
+
+Items - Inventory management
+
+Customers - Customer CRUD operations
+
+Transactions - Invoice creation and listing
