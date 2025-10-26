@@ -4,6 +4,7 @@ A mobile application built with React Native and SQLite for managing inventory, 
 📱 Features
 🔐 Authentication
 Login screen with email/password validation
+using mock api to create authentication
 
 Local authentication (no backend required)
 
@@ -178,3 +179,16 @@ Items - Inventory management
 Customers - Customer CRUD operations
 
 Transactions - Invoice creation and listing
+-------------------
+Screen Shoots: --------->
+<img width="1206" height="2622" alt="Simulator Screenshot - iPhone 16 Pro - 2025-10-26 at 22 40 33" src="https://github.com/user-attachments/assets/f421ff82-afeb-433e-a376-53d4b41c64d8" />
+<img width="1206" height="2622" alt="Simulator Screenshot - iPhone 16 Pro - 2025-10-26 at 22 40 40" src="https://github.com/user-attachments/assets/ecb4f393-e595-44e9-84c7-95c85e3fd439" />
+<img width="1206" height="2622" alt="simulator_screenshot_3F721718-AFE9-45CB-849F-DC15A8F3F0DC" src="https://github.com/user-attachments/assets/2a429031-27e1-478d-8b95-bc13827674bb" />
+<img width="1206" height="2622" alt="simulator_screenshot_F2EFB291-21AC-4719-B17E-CB0AA8C0FC6D" src="https://github.com/user-attachments/assets/0a02e95d-7db1-4532-9a76-8b32a4e3c53e" />
+<img width="1206" height="2622" alt="simulator_screenshot_734E4FA4-5B78-4248-B917-E3C2D44E5A5A" src="https://github.com/user-attachments/assets/4a9a2040-cda7-4071-b326-858ab23d1413" />
+<img width="1206" height="2622" alt="simulator_screenshot_F0F5D1CF-449F-422E-82EB-A4A7BFB7075B" src="https://github.com/user-attachments/assets/5fe14f87-ee74-4de8-8ed8-fa3fed66303f" />
+<img width="1206" height="2622" alt="simulator_screenshot_088D92CF-026D-42CF-A641-4FE235D36E98" src="https://github.com/user-attachments/assets/b2276cdb-8df4-4a86-9590-444927dbf398" />
+<img width="1206" height="2622" alt="simulator_screenshot_C621753F-B599-46A3-871E-1A7016BF160B" src="https://github.com/user-attachments/assets/2bf06270-8997-4683-8fd5-4321cce0ff42" />
+
+-------------
+Demo Video:-------> https://drive.google.com/file/d/1OLtGhqrBdvijncALBTS_LdKA6WO91_IC/view?usp=sharing
